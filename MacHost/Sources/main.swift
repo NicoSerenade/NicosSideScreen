@@ -1,7 +1,7 @@
 import Foundation
 import AppKit
 
-print("🚀 Side Screen starting...")
+print("🚀 NicosSideScreen starting...")
 
 // No args needed
 
@@ -15,12 +15,8 @@ let mainMenu = NSMenu()
 let appMenu = NSMenu()
 let appMenuItem = NSMenuItem()
 appMenuItem.submenu = appMenu
-appMenu.addItem(NSMenuItem(title: "About Side Screen", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: ""))
-let checkForUpdatesItem = NSMenuItem(title: "Check for Updates…", action: #selector(AppUpdater.checkForUpdates(_:)), keyEquivalent: "")
-checkForUpdatesItem.target = AppUpdater.shared
-appMenu.addItem(checkForUpdatesItem)
-appMenu.addItem(NSMenuItem.separator())
-appMenu.addItem(NSMenuItem(title: "Quit Side Screen", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+// Fork: no About or Check for Updates — this build is not auto-updated.
+appMenu.addItem(NSMenuItem(title: "Quit NicosSideScreen", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 mainMenu.addItem(appMenuItem)
 
 // Edit menu (for standard text editing shortcuts)
@@ -37,7 +33,10 @@ app.mainMenu = mainMenu
 
 let delegate = AppDelegate()
 
-app.setActivationPolicy(.regular)
+// Fork change: start as a menu-bar app (no Dock icon). DockIconPolicy shows
+// the Dock icon only while a window such as Settings is open.
+app.setActivationPolicy(.accessory)
+DockIconPolicy.shared.start()
 
 app.delegate = delegate
 app.run()

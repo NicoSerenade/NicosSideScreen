@@ -339,7 +339,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
         if let button = statusItem?.button {
-            button.image = NSImage(systemSymbolName: "display.2", accessibilityDescription: "Side Screen")
+            // Fork: our own icon instead of the generic "display.2" symbol.
+            button.image = MenuBarIcon.make()
         }
 
         // Items are rebuilt on every open (menuNeedsUpdate) so the menu always
@@ -898,6 +899,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         screenCapture?.stopStreaming()
         streamingServer?.stop()
+        // Fork: bring the tablet's windows back to the Mac before its display
+        // disappears, so none stay stranded on a screen nobody can see.
+        if let displayID = virtualDisplayManager?.displayID {
+            WindowGatherer.gatherWindows(from: displayID)
+        }
         virtualDisplayManager?.destroyDisplay()
 
         screenCapture = nil
@@ -1387,6 +1393,6 @@ extension AppDelegate: NSMenuDelegate {
         menu.addItem(settingsItem)
 
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit Side Screen", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit NicosSideScreen", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 }
